@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agenda">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Agenda</title>
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--txt:#111;--mut:#6b6b70;--acc:#0a66d8;--line:#ddd}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--txt:#f2f2f7;--mut:#9a9aa0;--acc:#4c9bff;--line:#333}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px -apple-system,sans-serif}
+header{position:sticky;top:0;background:var(--bg);padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;z-index:2}
+.bar{display:flex;gap:8px;align-items:center}
+h1{font-size:22px;margin:0;flex:1}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--card);color:var(--acc);min-height:44px}
+button.primary{background:var(--acc);color:#fff}
+#chips{display:flex;gap:6px;overflow-x:auto;padding-top:8px}
+.chip{white-space:nowrap;font-size:14px;color:var(--txt);border:2px solid var(--c)}
+.chip.off{opacity:.4;border-color:var(--line)}
+main{padding:0 12px calc(env(safe-area-inset-bottom) + 96px)}
+h2{font-size:14px;color:var(--mut);margin:18px 4px 6px;text-transform:capitalize}
+.ev{display:flex;gap:10px;width:100%;text-align:left;color:var(--txt);margin-bottom:6px;border-left:5px solid var(--c)}
+.ev time{width:48px;flex:none;font-size:13px;color:var(--mut)}
+.ev small{display:block;color:var(--mut)}
+#add{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom) + 18px);width:58px;height:58px;border-radius:29px;font-size:30px;padding:0;box-shadow:0 4px 12px #0005}
+#sheet{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:5}
+form{background:var(--bg);width:100%;max-height:92%;overflow-y:auto;border-radius:16px 16px 0 0;padding:14px 14px calc(env(safe-area-inset-bottom) + 14px)}
+label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
+input,select,textarea{display:block;width:100%;min-height:44px;font:16px -apple-system,sans-serif;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--txt);-webkit-appearance:none;appearance:none}
+input[type=checkbox]{-webkit-appearance:auto;appearance:auto;display:inline;width:22px;min-height:22px;vertical-align:middle}
+.actions{display:flex;gap:8px;margin-top:16px}.actions button{flex:1}
+#del{color:#e0352b}
+#msg{text-align:center;color:var(--mut);padding:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><h1>Agenda</h1><button id="today">Actualiser</button><button id="logout" hidden>Quitter</button></div>
+  <div id="chips"></div>
+</header>
+<main>
+  <div id="msg"></div>
+  <button id="login" class="primary" style="width:100%" hidden>Se connecter à Google</button>
+  <div id="list"></div>
+  <button id="more" style="width:100%;margin-top:12px" hidden>Afficher 30 jours de plus</button>
+</main>
+<button id="add" class="primary" aria-label="Nouvel événement" hidden>+</button>
+<div id="sheet" hidden>
+<form id="form">
+  <label>Titre<input id="fTitle" required></label>
+  <label>Agenda<select id="fCal"></select></label>
+  <label><input type="checkbox" id="fAll"> Journée entière</label>
+  <label>Début<input id="fStart" required></label>
+  <label>Fin<input id="fEnd" required></label>
+  <label>Lieu<input id="fLoc"></label>
+  <label>Description<textarea id="fDesc" rows="3"></textarea></label>
+  <p id="note" style="font-size:13px;color:var(--mut)"></p>
+  <div class="actions"><button type="button" id="cancel">Fermer</button><button type="button" id="del">Supprimer</button><button id="save" class="primary">Enregistrer</button></div>
+</form>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
